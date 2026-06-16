@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biology MCQ Study Center</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="questions-data.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <div class="title-block">
+          <p class="eyebrow">Biology MCQ Study Center</p>
+          <h1>Biology MCQ Study Center</h1>
+          <p class="arabic-subtitle" lang="ar" dir="rtl">مركز دراسة أسئلة الأحياء متعددة الاختيارات</p>
+        </div>
+
+        <div class="stats-grid" aria-label="Study progress">
+          <div class="stat">
+            <span class="stat-value" id="totalCount">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="answeredCount">0</span>
+            <span class="stat-label">Answered</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value good" id="correctCount">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value bad" id="incorrectCount">0</span>
+            <span class="stat-label">Incorrect</span>
+          </div>
+        </div>
+
+        <div class="progress-shell" aria-label="Answered progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="toolbar" aria-label="Question filters">
+        <div class="filter-row">
+          <label class="filter-field">
+            <span>Difficulty</span>
+            <select id="difficultyFilter">
+              <option value="all">All</option>
+              <option value="normal">Normal</option>
+              <option value="hard">Very Hard</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Language</span>
+            <select id="languageFilter">
+              <option value="all">All</option>
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Status</span>
+            <select id="statusFilter">
+              <option value="all">All</option>
+              <option value="unanswered">Unanswered</option>
+              <option value="correct">Correct</option>
+              <option value="incorrect">Incorrect</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="search-row">
+          <label class="search-field">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Search questions and choices" autocomplete="off">
+          </label>
+          <button class="button danger-outline" id="resetProgress" type="button">Reset Progress</button>
+        </div>
+      </section>
+
+      <section class="summary-line" aria-live="polite">
+        <span id="visibleCount">0</span> questions shown
+      </section>
+
+      <section class="error-panel" id="dataError" hidden>
+        <h2>Question data is not ready</h2>
+        <p>
+          Add <code>combined_biology_mcq_exam(1).md</code> and
+          <code>combined_biology_mcq_exam_hard(1).md</code> to this folder, then run
+          <code>node scripts/build-questions.mjs</code>.
+        </p>
+      </section>
+
+      <section class="question-list" id="questionList" aria-label="Questions"></section>
+    </main>
+
+    <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+  </body>
+</html>
